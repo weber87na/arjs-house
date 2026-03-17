@@ -1,0 +1,133 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Combined AR.js</title>
+        <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+        <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+        <script src="https://raw.githack.com/donmccurdy/aframe-extras/master/dist/aframe-extras.loaders.min.js"></script>
+        <script src="https://raw.githack.com/AR-js-org/studio-backend/master/src/modules/marker/tools/gesture-detector.js"></script>
+        <script src="https://raw.githack.com/AR-js-org/studio-backend/master/src/modules/marker/tools/gesture-handler.js"></script>
+    </head>
+
+    <body style="margin: 0; overflow: hidden;">
+        <a-scene
+            vr-mode-ui="enabled: false;"
+            loading-screen="enabled: false;"
+            renderer="logarithmicDepthBuffer: true;"
+            arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
+            id="scene"
+            embedded
+            gesture-detector
+        >
+            <a-assets>
+                <a-asset-item id="beer-asset" src="beer/assets/asset.glb"></a-asset-item>
+                <a-asset-item id="vase-asset" src="vase/assets/vase.glb"></a-asset-item>
+                <a-asset-item id="flower-asset" src="flower_in_vase/assets/asset.glb"></a-asset-item>
+                <a-asset-item id="pillow-asset" src="pillow/assets/asset.glb"></a-asset-item>
+                <a-asset-item id="pizza-asset" src="pizza/assets/asset.glb"></a-asset-item>
+            </a-assets>
+
+            <!-- Beer Marker -->
+            <a-marker
+                id="beer-marker"
+                type="pattern"
+                preset="custom"
+                url="beer/assets/marker.patt"
+                raycaster="objects: .clickable"
+                emitevents="true"
+                cursor="fuse: false; rayOrigin: mouse;"
+            >
+                <a-entity
+                    id="beer-model"
+                    scale="0.49335445954401425 0.49335445954401425 0.49335445954401425"
+                    animation-mixer="loop: repeat"
+                    gltf-model="#beer-asset"
+                    class="clickable"
+                    gesture-handler
+                ></a-entity>
+            </a-marker>
+
+            <!-- Vase Marker -->
+            <a-marker
+                id="vase-marker"
+                type="pattern"
+                preset="custom"
+                url="vase/assets/vase-marker.patt"
+                raycaster="objects: .clickable"
+                emitevents="true"
+                cursor="fuse: false; rayOrigin: mouse;"
+            >
+                <a-entity
+                    id="vase-model"
+                    scale="0.004664408624857093 0.004664408624857093 0.004664408624857093"
+                    animation-mixer="loop: repeat"
+                    gltf-model="#vase-asset"
+                    class="clickable"
+                    gesture-handler
+                ></a-entity>
+            </a-marker>
+
+            <!-- Flower in Vase Marker -->
+            <a-marker
+                id="flower-marker"
+                type="pattern"
+                preset="custom"
+                url="flower_in_vase/assets/marker.patt"
+                raycaster="objects: .clickable"
+                emitevents="true"
+                cursor="fuse: false; rayOrigin: mouse;"
+            >
+                <a-entity
+                    id="flower-model"
+                    scale="4.436557288957798 4.436557288957798 4.436557288957798"
+                    animation-mixer="loop: repeat"
+                    gltf-model="#flower-asset"
+                    class="clickable"
+                    gesture-handler
+                ></a-entity>
+            </a-marker>
+
+            <!-- Pillow Marker -->
+            <a-marker
+                id="pillow-marker"
+                type="pattern"
+                preset="custom"
+                url="pillow/assets/marker.patt"
+                raycaster="objects: .clickable"
+                emitevents="true"
+                cursor="fuse: false; rayOrigin: mouse;"
+            >
+                <a-entity
+                    id="pillow-model"
+                    scale="0.0011507036963265974 0.0011507036963265974 0.0011507036963265974"
+                    animation-mixer="loop: repeat"
+                    gltf-model="#pillow-asset"
+                    class="clickable"
+                    gesture-handler
+                ></a-entity>
+            </a-marker>
+
+            <!-- Pizza Marker -->
+            <a-marker
+                id="pizza-marker"
+                type="pattern"
+                preset="custom"
+                url="pizza/assets/marker.patt"
+                raycaster="objects: .clickable"
+                emitevents="true"
+                cursor="fuse: false; rayOrigin: mouse;"
+            >
+                <a-entity
+                    id="pizza-model"
+                    scale="2.5206360232644247 2.5206360232644247 2.5206360232644247"
+                    animation-mixer="loop: repeat"
+                    gltf-model="#pizza-asset"
+                    class="clickable"
+                    gesture-handler
+                ></a-entity>
+            </a-marker>
+
+            <a-entity camera></a-entity>
+        </a-scene>
+    </body>
+</html>

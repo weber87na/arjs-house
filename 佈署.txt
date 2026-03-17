@@ -1,0 +1,41 @@
+**針對 LINE 網頁打不開 AR.js 的問題：**
+
+**這是非常正常的現象！** 這是因為 LINE（還有 Facebook、Instagram 等）內建的應用程式內瀏覽器（In-App Browser），通常會基於隱私和安全性考量，**封鎖或限制網頁存取手機相機的權限**（WebRTC / getUserMedia API 功能）。
+
+👉 **解決方法：** 當別人在 LINE 裡面打開網址時，請點擊畫面右上角（或右下角）的選單，選擇**「以預設瀏覽器開啟」**（iOS 請選 Safari，Android 請選 Chrome）。切換過去後系統就會正常跳出「是否允許存取相機」的提示，AR.js 就能順利運作了。
+
+---
+
+**針對部署到 Azure 的最簡單方法：**
+
+因為你的專案全都是純靜態檔案（HTML 網頁、模型 [.glb](cci:7://file:///c:/Users/weberchang/Desktop/arjs/beer/assets/asset.glb:0:0-0:0) 和圖卡 [.patt](cci:7://file:///c:/Users/weberchang/Desktop/arjs/beer/assets/marker.patt:0:0-0:0)），不需要跑後端 Node.js 或資料庫，所以最簡單且**完全免費**的雲端服務是使用 **Azure Static Web Apps (靜態 Web 應用程式)**。
+
+這裡提供最無痛的圖形化做法（不需要打任何艱澀指令）：
+
+### 使用 VS Code 擴充套件「一鍵部署」（最容易）
+
+這個做法是利用 GitHub 當作你的原始碼倉庫，讓 Azure 自動去抓你的最新進度來變成可以連線的 HTTPS 網址。
+
+**步驟 1：把專案推送到 GitHub**
+如果你還沒建立 Git 儲存庫，請在 VS Code 左側的「原始檔控制 (Source Control)」把目前的資料夾建立成 Git Repository，然後將其「發佈 (Publish)」成一個 GitHub 的儲存庫（私人或公開皆可）。
+
+**步驟 2：安裝 Azure 擴充工具**
+在 VS Code 左側的「擴充功能」中，搜尋並安裝微軟官方的 **Azure Static Web Apps** 擴充套件。安裝好後，VS Code 左側會多出一個 Azure 的圖示。
+
+**步驟 3：開始部署**
+1. 點擊左側的 Azure 圖示，並且登入你的 Azure 帳號與 GitHub 帳號。
+2. 找到 **RESOURCES** 面板中的 **Static Web Apps**，點擊右上角的 **+ (Create Resource)** 按鈕。
+3. 把選項填一填：
+   - **Subscription**: 選擇你在 Azure 的訂用帳戶。
+   - **Name**: 幫你的網站取個名字（例如 `my-arjs-web`）。
+   - **Region**: 選一個最近的區域（如 `East Asia`）。
+   - **Framework Preset**: 因為你是純 HTML，請選擇 **`Custom`** 或 **`No Framework`**。
+   - **App location**: 這是你程式碼放的資料夾路徑，通常直接輸入 `/` 即可。
+   - **Api location**: 我們沒有 API，直接留空刪掉。
+   - **Output location**: 從哪裡找 [index.html](cci:7://file:///c:/Users/weberchang/Desktop/arjs/index.html:0:0-0:0)，也是輸入 `/` 或是留空。
+
+**步驟 4：等待網址出爐**
+填完之後，VS Code 右下角會開始跳出正在執行的提示（它會在你的 GitHub 上自動建立一個 GitHub Action 自動化流程）。
+設定完大約等個 1~2 分鐘，你的 Azure 面板就會出現一個已經上線的專屬網址（例如：`https://green-island-12345.azurestaticapps.net`）。
+
+這個網址天生就具備安全的 `https`，手機瀏覽器可以直接讀取不會擋下相機，超級適合用來展示 AR.js！未來只要你在 VS Code 儲存 [index.html](cci:7://file:///c:/Users/weberchang/Desktop/arjs/index.html:0:0-0:0) 並 pushed 到 GitHub 上，雲端的網站大約 1 分鐘後就會自動更新，都不用再手動處理檔案。
